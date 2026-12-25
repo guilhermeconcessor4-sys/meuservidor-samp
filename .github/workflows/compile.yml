@@ -15,13 +15,15 @@ jobs:
           curl -L -o pawn.tar.gz https://github.com/pawn-lang/compiler/releases/download/v3.10.10/pawnc-3.10.10-linux.tar.gz
           tar -xzf pawn.tar.gz
           git clone https://github.com/pawn-lang/samp-stdlib.git
+          git clone https://github.com/pawn-lang/pawn-stdlib.git
+       
       - name: Compilar gamemode
         run: |
           C=$(find . -name pawncc -type f | head -1)
           echo $C
           chmod +x $C 
           export LD_LIBRARY_PATH=$(dirname $C):$(dirname $C)/../lib
-                    $C -i$(dirname $C)/../include meuservidor.pwn -isamp-stdlib -omeuservidor.amx
+                    $C -i$(dirname $C)/../include meuservidor.pwn -isamp-stdlib -ipawn-stdlib -omeuservidor.amx
       - uses: actions/upload-artifact@v4
         with:
           name: meuservidor-amx
