@@ -1,9 +1,7 @@
 name: Compilar
-
 on:
   push:
   workflow_dispatch:
-
 jobs:
   compilar:
     runs-on: ubuntu-latest
@@ -11,19 +9,19 @@ jobs:
       - uses: actions/checkout@v4
       - name: Baixar compilador
         run: |
-          P=pawn
-          curl -L -o $P.tar.gz https://github.com/pawn-lang/compiler/releases/download/v3.10.10/pawnc-3.10.10-linux.tar.gz
-          tar -xzf $P.tar.gz
+          sudo dpkg --add-architecture i386
+          sudo apt-get update
+          sudo apt-get install -y libc6:i386
+          curl -L -o pawn.tar.gz https://github.com/pawn-lang/compiler/releases/download/v3.10.10/pawnc-3.10.10-linux.tar.gz
+          tar -xzf pawn.tar.gz
           git clone https://github.com/pawn-lang/samp-stdlib.git
       - name: Compilar gamemode
         run: |
-          A=meuservidor
-          C=$(find . -name pawnc -type f | head -1)
+          C=$(find . -name pawncc -type f | head -1)
           echo $C
           chmod +x $C
-          $C $A.pwn -isamp-stdlib -o $A.amx
+          $C meuservidor.pwn -isamp-stdlib -omeuservidor.amx
       - uses: actions/upload-artifact@v4
         with:
           name: meuservidor-amx
           path: "*.amx"
-
