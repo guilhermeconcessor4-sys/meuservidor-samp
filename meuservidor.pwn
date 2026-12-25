@@ -179,16 +179,5 @@ ShowPlayerDialog(playerid, DIALOG_REGISTRO, DIALOG_STYLE_PASSWORD, "Paradise Vid
 return 1;
 }
 
-stock MostrarLogin(playerid)
-{
-ShowPlayerDialog(playerid, DIALOG_LOGIN, DIALOG_STYLE_PASSWORD, "Paradise Vida - Login", "Digite sua senha para entrar:", "Entrar", "Sair");
-return 1;
-}
 
-stock EntrarNoJogo(playerid)
-{
-Logado[playerid] = true;
-SetSpawnInfo(playerid, 0, 0, 1958.3783, 1343.1572, 15.3746, 269.1425, 0, 0, 0, 0, 0, 0);
-SpawnPlayer(playerid);
-return 1;
-}
+
