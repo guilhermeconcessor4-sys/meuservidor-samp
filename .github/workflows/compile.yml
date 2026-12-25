@@ -1,0 +1,25 @@
+name: Compilar
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  compilar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Baixar compilador
+        run: |
+          P=pawn
+          curl -L -o $P.tar.gz https://github.com/pawn-lang/compiler/releases/download/v3.10.10/pawnc-3.10.10-linux.tar.gz
+          tar -xzf $P.tar.gz
+          git clone https://github.com/pawn-lang/samp-stdlib.git
+      - name: Compilar gamemode
+        run: |
+          A=meuservidor
+          ./pawnc-3.10.10-linux/bin/pawnc $A.pwn -isamp-stdlib -o $A.amx
+      - uses: actions/upload-artifact@v4
+        with:
+          name: meuservidor-amx
+          path: "*.amx"
