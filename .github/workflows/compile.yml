@@ -21,7 +21,7 @@ jobs:
           echo $C
           chmod +x $C 
           export LD_LIBRARY_PATH=$(dirname $C):$(dirname $C)/../lib
-                    $C meuservidor.pwn -isamp-stdlib -omeuservidor.amx
+                    $C -i$(dirname $C)/../include meuservidor.pwn -isamp-stdlib -omeuservidor.amx
       - uses: actions/upload-artifact@v4
         with:
           name: meuservidor-amx
